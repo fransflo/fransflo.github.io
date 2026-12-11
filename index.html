@@ -13,7 +13,9 @@
   <div class="wrap">
     <strong>Frans Flores</strong>
     <a href="#robot-cell">Robotic Cell</a>
+    <a href="#automation">Industrial Automation</a>
     <a href="#ros2-hil">ROS 2 &amp; HIL</a>
+    <a href="#pp-robot">2-DOF Robot</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
@@ -176,6 +178,94 @@
   </div>
 </section>
 
+<!-- ================================================================ AUTOMATION INTERNSHIP -->
+<section id="automation">
+  <div class="wrap">
+    <div class="kicker">Industry · Válvulas &amp; Controles Industriales SAC · Apr – Jul 2026</div>
+    <h2>Industrial Automation Internship: PLC, HMI/SCADA, Networks and Commissioning</h2>
+    <p class="lead">Automation Projects Area of a Lima integrator serving water-treatment, food and mining clients.
+      I worked through a full project cycle: electrical design, PLC programming, HMI/SCADA, industrial networks,
+      Factory Acceptance Test and on-site commissioning.</p>
+    <div class="stats">
+      <div class="stat"><b>10</b><span>HMI/SCADA screens designed or modified</span></div>
+      <div class="stat"><b>2</b><span>control panels designed / wired</span></div>
+      <div class="stat"><b>3</b><span>protocols configured: Modbus RTU, Modbus TCP, MQTT</span></div>
+      <div class="stat"><b>1</b><span>full FAT cycle, then site installation and commissioning</span></div>
+    </div>
+
+    <h3>PLC programming and simulation</h3>
+    <div class="two">
+      <div>
+        <ul class="tight">
+          <li>Siemens S7-1200 (CPU 1214C) programs in TIA Portal structured into OB, FC and FB blocks with instance DBs,
+              reusing one block for identical pumps.</li>
+          <li>Start/stop sequences, emergency-stop interlocks and pressure and flow PID loops (Ziegler–Nichols and manual tuning).</li>
+          <li>Logic simulated in PLCSIM and Factory IO, forcing digital and analog inputs for normal and fault scenarios
+              (e.g., low-level switch tripping a pump) before loading the real controller.</li>
+          <li>I/O validated with watch tables and field indicators; motor tests checking rotation, protections and VFD response.</li>
+        </ul>
+      </div>
+      <figure><img src="assets/img/intern-plc-test.jpg" alt="PLC test bench with TIA Portal"><figcaption>PLC test bench and TIA Portal</figcaption></figure>
+    </div>
+
+    <h3>HMI / SCADA</h3>
+    <div class="two">
+      <figure><img src="assets/img/intern-ro-scada.jpg" alt="Reverse-osmosis SCADA screen in TIA Portal"><figcaption>Reverse-osmosis process screen (KTP1200 Basic PN) in TIA Portal</figcaption></figure>
+      <div>
+        <ul class="tight">
+          <li>Screens on Siemens KTP1200 Basic PN and MTP1500 Unified panels, with tags linked to the PLC.</li>
+          <li>Animated reverse-osmosis screen: storage tanks, process pumps, pneumatic and ball valves, and pressure,
+              flow, level and conductivity transmitters, following ISA-5.1 symbols.</li>
+          <li>Alarm management with priorities and messages, historical trends, manual/automatic modes and navigation to
+              pretreatment, CIP washing, parameters and alarms.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gallery" style="grid-template-columns:1fr 1fr">
+      <figure><img src="assets/img/intern-hmi-pumps.jpg" alt="HMI screen for pumps and valves"><figcaption>HMI screen for pump and valve control</figcaption></figure>
+      <figure><img src="assets/img/intern-fat-scada.jpg" alt="Integrated system screen during FAT"><figcaption>Integrated reverse-osmosis system during the FAT</figcaption></figure>
+    </div>
+
+    <h3>Industrial networks and IIoT</h3>
+    <div class="two">
+      <div>
+        <ul class="tight">
+          <li>Modbus RTU/TCP links to VFDs and energy meters: register mapping (speed reference, output frequency,
+              motor current, energy), timeouts and retries.</li>
+          <li>Ethernet/PROFINET network for PLC, HMI and a SCALANCE XC206 switch with SITOP PSU100S 24 VDC supply;
+              IP addressing and TIA Portal diagnostics.</li>
+          <li>Wecon V-BOX gateway publishing PLC variables over MQTT (topics, QoS per data type), with automatic
+              reconnection and buffering tested by cutting the link.</li>
+        </ul>
+      </div>
+      <div class="gallery" style="grid-template-columns:1fr 1fr;margin:0">
+        <figure><img src="assets/img/intern-profinet.jpg" alt="SITOP and SCALANCE wiring"><figcaption>SITOP PSU100S + SCALANCE XC206</figcaption></figure>
+        <figure><img src="assets/img/intern-vbox-mqtt.jpg" alt="Wecon V-BOX gateway"><figcaption>Wecon V-BOX MQTT gateway</figcaption></figure>
+      </div>
+    </div>
+
+    <h3>Control panels, FAT and commissioning</h3>
+    <div class="two">
+      <div>
+        <ul class="tight">
+          <li>Power and control schematics, protection sizing (breakers, motor protectors, thermal relays, fuses) per the
+              Peruvian Electrical Code, single-line diagrams and terminal/wire numbering.</li>
+          <li>Continuity tests and pre-wiring; field work on the supply connection under lockout/tagout and NFPA 70E practices.</li>
+          <li>Factory Acceptance Test with a documented checklist (manual/auto modes, lost transmitter signal, low level, E-stop),
+              then installation, staged energization and on-site verification.</li>
+        </ul>
+        <p class="note">Field problems solved: erratic 4-20 mA reading (missing loop resistor), motor-protector false trips
+          (re-set to measured inrush current), intermittent Modbus RTU (RS-485 bus termination), MQTT drop-outs (reconnection + buffering)
+          and inverted motor rotation (phase sequence).</p>
+      </div>
+      <div class="gallery" style="grid-template-columns:1fr 1fr;margin:0">
+        <figure><img src="assets/img/intern-panel-interior.jpg" alt="Control panel interior"><figcaption>Panel wiring</figcaption></figure>
+        <figure><img src="assets/img/intern-panel-finished.jpg" alt="Finished control panel"><figcaption>Finished panel with HMI</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================================================================ ROS 2 / HIL -->
 <section id="ros2-hil">
   <div class="wrap">
@@ -218,6 +308,39 @@ ESP32-S3 firmware    ◄──states────  dynamic model of the arm
   </div>
 </section>
 
+<!-- ================================================================ 2-DOF ROBOT -->
+<section id="pp-robot">
+  <div class="wrap">
+    <div class="kicker">Robot Analysis and Control · 3-person team · 2025</div>
+    <h2>2-DOF Cartesian (P-P) Robot: Modeling, Computed-Torque Control and GUI</h2>
+    <p class="lead">A 3D-printed gantry robot with two prismatic joints driven by lead screws, from fabrication and
+      system identification to model-based trajectory tracking.</p>
+    <div class="two">
+      <div>
+        <ul class="tight">
+          <li>Identified DC motor electrical and mechanical parameters (MATLAB Parameter Estimator) and driver gain/linearity.</li>
+          <li>D-H kinematics and symbolic dynamic model; inertial parameters corrected with measured masses and Inventor models.
+              Reflected rotor inertia dominates the dynamics (lead-screw ratio above 26,000 rad/m).</li>
+          <li>Hybrid architecture: MATLAB supervisor with a GUI (real-time 3D view, PD + g(q) mode, emergency stop) and an
+              Arduino Mega running a deterministic 500 Hz control loop.</li>
+          <li>Computed-torque (inverse dynamics) control with analytic trajectory generation in firmware, outperforming
+              classical PID on a heart-shaped trajectory.</li>
+          <li>Custom PCB integrating the Arduino Mega with DRV8871 drivers.</li>
+        </ul>
+        <div class="tags"><span class="tag">MATLAB</span><span class="tag">Arduino</span><span class="tag">Inventor</span><span class="tag">Computed torque</span><span class="tag">System identification</span></div>
+      </div>
+      <figure><img src="assets/img/pp-robot.jpg" alt="Assembled 2-DOF gantry robot"><figcaption>Assembled P-P robot</figcaption></figure>
+    </div>
+    <div class="gallery">
+      <figure><img src="assets/img/pp-gui.jpg" alt="MATLAB GUI"><figcaption>MATLAB GUI with real-time 3D view</figcaption></figure>
+      <figure><img src="assets/img/pp-heart-tracking.jpg" alt="Heart trajectory tracking"><figcaption>Heart-shaped trajectory: desired vs. real</figcaption></figure>
+      <figure><img src="assets/img/pp-control-plots.jpg" alt="Control analysis plots"><figcaption>Position, velocity, acceleration and control effort</figcaption></figure>
+      <figure><img src="assets/img/pp-param-estimation.jpg" alt="Parameter estimation"><figcaption>Motor parameter estimation</figcaption></figure>
+      <figure><img src="assets/img/pp-pcb.jpg" alt="Custom PCB"><figcaption>Custom driver PCB</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- ================================================================ EXPERIENCE -->
 <section id="experience">
   <div class="wrap">
@@ -237,6 +360,7 @@ ESP32-S3 firmware    ◄──states────  dynamic model of the arm
       <div class="card">
         <h4>Válvulas &amp; Controles Industriales SAC · Industrial Automation Intern</h4>
         <div class="meta">Apr 2026 – Jul 2026 · Lima, Peru</div>
+        <p><a href="#automation">See the internship section above →</a></p>
         <ul class="tight">
           <li>Siemens S7-1200 (TIA Portal) and Allen-Bradley (Studio 5000) programming in Ladder and Structured Text.</li>
           <li>Wecon HMI screens and cloud SCADA supervision with V-NET.</li>
@@ -282,10 +406,11 @@ ESP32-S3 firmware    ◄──states────  dynamic model of the arm
         <div class="tags"><span class="tag">MATLAB</span><span class="tag">H∞</span><span class="tag">Nonlinear control</span></div>
       </div>
       <div class="card">
-        <h4>2-DOF Prismatic Manipulator</h4>
-        <p>Fabrication and assembly, DC motor parameter identification, D-H kinematics and a dynamic model updated with
-           measured inertial parameters (3-person team).</p>
-        <div class="tags"><span class="tag">MATLAB</span><span class="tag">Inventor</span><span class="tag">System identification</span></div>
+        <h4>Real-Time SCADA in Java – Tank-Level PI Loop</h4>
+        <img src="assets/img/java-scada-main.jpg" alt="Java SCADA main screen" style="width:100%;border-radius:6px;margin:6px 0">
+        <p>Java Swing SCADA for a simulated tank-level process with a PI controller and plant running as periodic timer tasks:
+           animated graphics, history, trend and alarm screens (individual course project, Dec 2026).</p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">PI control</span><span class="tag">SCADA</span></div>
       </div>
     </div>
   </div>
@@ -297,10 +422,10 @@ ESP32-S3 firmware    ◄──states────  dynamic model of the arm
     <div class="kicker">Skills</div>
     <h2>Toolbox</h2>
     <dl class="skills">
-      <dt>Programming</dt><dd>C, C++, Python, MATLAB, Structured Text, Ladder, AutoLISP</dd>
+      <dt>Programming</dt><dd>C, C++, Python, MATLAB, Java, Structured Text, Ladder, AutoLISP</dd>
       <dt>Robotics &amp; control</dt><dd>ROS 2, Simscape Multibody, Simulink, cascaded / PID / H∞ control, D-H kinematics</dd>
       <dt>Embedded</dt><dd>ESP32-S3, ESP-IDF / FreeRTOS, KiCad, EasyEDA, SMD and through-hole soldering</dd>
-      <dt>Automation</dt><dd>Siemens S7-1200 / TIA Portal, Allen-Bradley / Studio 5000, Wecon, LOGO!, WinCC Unified, Factory IO, VFDs</dd>
+      <dt>Automation</dt><dd>Siemens S7-1200 / TIA Portal / PLCSIM, KTP1200 &amp; MTP1500 Unified HMIs, SCALANCE, Wecon V-BOX, Allen-Bradley / Studio 5000, Wecon, LOGO!, WinCC Unified, Factory IO, VFDs</dd>
       <dt>Industrial comms</dt><dd>Modbus TCP/RTU, PROFINET, OPC UA, MQTT, RS485, RS232, SPI, I2C</dd>
       <dt>IIoT &amp; vision</dt><dd>Node-RED, SIMATIC IOT2050, V-NET, RF-DETR, OpenCV</dd>
       <dt>CAD</dt><dd>SolidWorks, Autodesk Inventor, AutoCAD, AutoCAD Plant 3D, EPLAN (basic)</dd>
