@@ -1,0 +1,43 @@
+# =====================================================================
+#  Configuracion por defecto para ESP32-S3-DevKitC-1 N16R8
+#  (se aplica al crear el sdkconfig; si cambias algo aqui, borra el
+#   archivo sdkconfig y haz Full Clean)
+# =====================================================================
+CONFIG_IDF_TARGET="esp32s3"
+
+# Memoria del modulo N16R8: 16 MB de flash y 8 MB de PSRAM octal
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+
+# Con WiFi el programa no cabe en la particion de 1 MB que viene por defecto
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+
+# CPU a la maxima velocidad y "tick" de FreeRTOS cada 1 ms
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_FREERTOS_HZ=1000
+
+# Ethernet por SPI con el chip W5500
+CONFIG_ETH_ENABLED=y
+CONFIG_ETH_USE_SPI_ETHERNET=y
+CONFIG_ETH_SPI_ETHERNET_W5500=y
+
+# Toda la red y la consola en el nucleo 0; el nucleo 1 es del lazo de control
+CONFIG_LWIP_TCPIP_TASK_AFFINITY_CPU0=y
+CONFIG_ESP_MAIN_TASK_AFFINITY_CPU0=y
+CONFIG_ESP_WIFI_TASK_PINNED_TO_CORE_0=y
+CONFIG_LWIP_MAX_SOCKETS=16
+
+# Consola (mensajes Y comandos) por el conector "USB" del DevKit
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# Las rutinas de PWM, contador de pulsos y timer quedan en RAM rapida
+CONFIG_GPTIMER_ISR_IRAM_SAFE=y
+CONFIG_PCNT_ISR_IRAM_SAFE=y
+CONFIG_MCPWM_CTRL_FUNC_IN_IRAM=y
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# Watchdog: si el lazo de control se cuelga 2 s, avisa en la consola
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=2

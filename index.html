@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frans Flores – Mechatronics Engineering Portfolio</title>
+<meta name="description" content="Mechatronics engineering portfolio: robotics, embedded control, industrial automation (PLC/SCADA) and machine vision.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <strong>Frans Flores</strong>
+    <a href="#robot-cell">Robotic Cell</a>
+    <a href="#ros2-hil">ROS 2 &amp; HIL</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Frans Junior Flores Bartolomé</h1>
+      <p class="role">Mechatronics Engineering student · Universidad Nacional de Ingeniería (UNI), Lima, Peru · Top 10% of class</p>
+      <p>I build mechatronic systems end to end: mechanical design, custom electronics, real-time embedded control,
+         and industrial integration with PLCs, SCADA and machine vision.</p>
+      <div class="links">
+        <a class="btn primary" href="#robot-cell">Featured project</a>
+        <a class="btn" href="https://www.linkedin.com/in/frans-junior-flores-bartolome-6631b1341/">LinkedIn</a>
+        <a class="btn" href="mailto:frans.flores.b@uni.pe">Email</a>
+        <a class="btn" href="code/robot-arm-firmware/README.md">Firmware source</a>
+      </div>
+    </div>
+    <img src="assets/img/cell-real.jpg" alt="3-DOF robotic arm sorting tangerines from a conveyor into good and bad boxes">
+  </div>
+</header>
+
+<!-- ================================================================ FEATURED PROJECT -->
+<section id="robot-cell">
+  <div class="wrap">
+    <div class="kicker">Featured project · Capstone (MT818) · 2026</div>
+    <h2>Low-Cost Robotic Station for Tangerine Sorting</h2>
+    <p class="lead">A 3-DOF 3D-printed arm with a gripper camera picks tangerines from a PLC-controlled conveyor,
+      classifies them with an RF-DETR detector and drops them into a good or bad box, supervised by Node-RED,
+      a 3D digital twin and a WinCC Unified HMI. Designed for small Peruvian fruit-packing centers.
+      Co-developed in a 2-person team.</p>
+
+    <div class="stats">
+      <div class="stat"><b>613 / 620</b><span>logged moves reached the target within 0.5°</span></div>
+      <div class="stat"><b>97</b><span>autonomous cycles with real fruit (51 good, 46 bad)</span></div>
+      <div class="stat"><b>800 g</b><span>payload, about 4× a tangerine</span></div>
+      <div class="stat"><b>≈ S/ 1,051</b><span>component cost (≈ US$ 300, PLC excluded), ≈ 8 s per fruit</span></div>
+    </div>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/rE3TWm6pp2A" title="Project video" loading="lazy"
+              allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+    <figure>
+      <img src="assets/img/architecture.jpg" alt="System architecture">
+      <figcaption>System architecture: gripper camera → PC (RF-DETR + Node-RED) over UDP/JSON; custom ESP32-S3 + W5500 board
+        driving 3 DC motors with encoders and a servo; Siemens S7-1200 over Modbus TCP running the conveyor and IR sensor;
+        WinCC Unified over OPC UA.</figcaption>
+    </figure>
+
+    <h3>1 · Mechanical design</h3>
+    <div class="two">
+      <div>
+        <ul class="tight">
+          <li>Anthropomorphic RRR arm, 3D printed, sized from its dynamic model (SolidWorks + MATLAB).</li>
+          <li>Printed planetary stages of 5:1 and 6:1 in series (30:1) on DC gearmotors; servo-driven gripper.</li>
+          <li>Denavit–Hartenberg model shared by the firmware, the digital twin and the MATLAB model.</li>
+        </ul>
+        <div class="tags"><span class="tag">SolidWorks</span><span class="tag">3D printing</span><span class="tag">MATLAB</span><span class="tag">D-H kinematics</span></div>
+      </div>
+      <div class="gallery" style="grid-template-columns:1fr 1fr;margin:0">
+        <figure><img src="assets/img/cad-arm.jpg" alt="CAD model of the arm"><figcaption>SolidWorks model</figcaption></figure>
+        <figure><img src="assets/img/planetary-gearbox.jpg" alt="Printed planetary gearbox"><figcaption>Planetary stage: CAD and printed part</figcaption></figure>
+      </div>
+    </div>
+
+    <h3>2 · Custom electronics</h3>
+    <div class="two">
+      <div>
+        <ul class="tight">
+          <li>Custom control board designed in KiCad around an ESP32-S3 (N16R8).</li>
+          <li>DRV8871 motor drivers, PWM at 20 kHz with the MCPWM peripheral (silent, near-continuous current).</li>
+          <li>Hardware quadrature decoding (PCNT ×4) for the incremental encoders.</li>
+          <li>W5500 Ethernet for Modbus TCP to the PLC; RS-485 transceiver prepared for Modbus RTU.</li>
+        </ul>
+        <div class="tags"><span class="tag">KiCad</span><span class="tag">ESP32-S3</span><span class="tag">W5500</span><span class="tag">RS-485</span></div>
+      </div>
+      <figure><img src="assets/img/pcb-board.jpg" alt="PCB layout and assembled board"><figcaption>PCB layout and the assembled board</figcaption></figure>
+    </div>
+
+    <h3>3 · Real-time firmware (ESP-IDF / FreeRTOS, C)</h3>
+    <div class="two">
+      <figure><img src="assets/img/firmware-tasks.jpg" alt="Firmware task layout on two cores"><figcaption>Core 1 runs the 1 kHz control loop; core 0 handles Modbus, UDP, console and routines.</figcaption></figure>
+      <div>
+        <ul class="tight">
+          <li>1 kHz control loop pinned to core 1, triggered by a hardware timer; loop period and jitter are monitored
+              and the arm stops if the 1 ms deadline is missed.</li>
+          <li>Synchronized trapezoidal trajectories for the three joints.</li>
+          <li>Modbus TCP server for the PLC, UDP telemetry at 20 Hz and a command protocol for Node-RED.</li>
+          <li>Safety: joint limits, fault codes, heartbeat watchdog (soft stop holding position if supervision is lost for 3 s).</li>
+        </ul>
+        <p><a href="code/robot-arm-firmware/README.md">Browse the firmware source →</a></p>
+      </div>
+    </div>
+
+    <h3>4 · Modeling and control</h3>
+    <div class="two">
+      <div>
+        <ul class="tight">
+          <li>SolidWorks assembly imported into Simscape Multibody to tune the control structure before running it on the robot.</li>
+          <li>Cascaded control per joint: P position loop → PI velocity loop with feed-forward, 40 Hz velocity filter, saturation and anti-windup.</li>
+          <li>Final RMS error: base 0.15°, shoulder 0.02°, elbow 0.04°. Peak tracking error during motion: median 0.66°, P95 2.49°.</li>
+        </ul>
+      </div>
+      <figure><img src="assets/img/cascade-control.jpg" alt="Cascade control block diagram"><figcaption>Cascaded position–velocity joint control</figcaption></figure>
+    </div>
+    <div class="gallery">
+      <figure><img src="assets/img/simscape.jpg" alt="Simscape simulation"><figcaption>Simscape Multibody simulation and joint response</figcaption></figure>
+      <figure><img src="assets/img/trapezoidal-profile.jpg" alt="Trapezoidal trajectory"><figcaption>Trapezoidal trajectory: position, velocity, acceleration</figcaption></figure>
+      <figure><img src="assets/img/tracking-plots.jpg" alt="Tracking plots from Node-RED"><figcaption>Real tracking data logged from Node-RED</figcaption></figure>
+    </div>
+
+    <h3>5 · Machine vision</h3>
+    <div class="two">
+      <div>
+        <ul class="tight">
+          <li>Own dataset from the gripper camera: 118 images → 306 after resizing to 640×640 and augmentation.</li>
+          <li>RF-DETR Small fine-tuned to classify good / bad fruit; 7–12 FPS inference, 110–190 ms end-to-end latency.</li>
+          <li>Decision by a vote of three detections; mean confidence in operation 0.88 (95 logged classifications).</li>
+          <li>Python/OpenCV service streaming MJPEG and posting detections (position in mm, pinhole model) to Node-RED.</li>
+        </ul>
+        <div class="tags"><span class="tag">RF-DETR</span><span class="tag">Roboflow</span><span class="tag">OpenCV</span><span class="tag">Python</span></div>
+      </div>
+      <figure><img src="assets/img/detection.jpg" alt="Live detection of a bad tangerine"><figcaption>Live detection on the conveyor</figcaption></figure>
+    </div>
+    <div class="gallery">
+      <figure><img src="assets/img/vision-pipeline.jpg" alt="Vision pipeline"><figcaption>Vision pipeline: capture → inference → filters → tracking → Node-RED</figcaption></figure>
+      <figure><img src="assets/img/dataset-labeling.jpg" alt="Dataset labeling"><figcaption>Dataset labeling</figcaption></figure>
+      <figure><img src="assets/img/roboflow-model.jpg" alt="Trained model version"><figcaption>Trained model version</figcaption></figure>
+    </div>
+
+    <h3>6 · Industrial integration and supervision</h3>
+    <div class="two">
+      <figure><img src="assets/img/digital-twin.jpg" alt="Node-RED digital twin"><figcaption>Node-RED Dashboard: 3D digital twin (three.js) with joint and pose controls</figcaption></figure>
+      <div>
+        <ul class="tight">
+          <li>Siemens S7-1200 (also validated on an S7-300) runs the conveyor and IR sensor, exchanging registers with the arm through MB_CLIENT over Modbus TCP.</li>
+          <li>Node-RED sequences the 7-step automatic cycle, shows a 3D digital twin and includes a board simulator to test the station without the arm.</li>
+          <li>WinCC Unified HMI linked to Node-RED over OPC UA mirrors states and alarms.</li>
+        </ul>
+        <div class="tags"><span class="tag">TIA Portal</span><span class="tag">Modbus TCP</span><span class="tag">Node-RED</span><span class="tag">OPC UA</span><span class="tag">WinCC Unified</span></div>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure><img src="assets/img/modbus-map.jpg" alt="Modbus register map"><figcaption>Modbus TCP register map between PLC and ESP32-S3</figcaption></figure>
+      <figure><img src="assets/img/cycle-sequence.jpg" alt="Automatic cycle sequence"><figcaption>Automatic cycle: PLC · ESP32 · Node-RED · Vision</figcaption></figure>
+      <figure><img src="assets/img/wincc-alarms.jpg" alt="WinCC Unified alarms screen"><figcaption>WinCC Unified HMI: alarms and history</figcaption></figure>
+    </div>
+
+    <h3>7 · Validation with real fruit</h3>
+    <p class="lead">97 automatic cycles over 15 sessions on two days (Nov 27–28, 2026), with no operator intervention.</p>
+    <div class="gallery">
+      <figure><img src="assets/img/sorted-boxes.jpg" alt="Arm dropping fruit into boxes"><figcaption>Fruit sorted into the good and bad boxes</figcaption></figure>
+      <figure><img src="assets/img/error-histogram.jpg" alt="Histogram of peak tracking error"><figcaption>Peak tracking error per move: median 0.66°, P95 2.49°</figcaption></figure>
+      <figure><img src="assets/img/cycles-chart.jpg" alt="Cycles per test session"><figcaption>Completed cycles per session (51 good, 46 bad)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ ROS 2 / HIL -->
+<section id="ros2-hil">
+  <div class="wrap">
+    <div class="kicker">Robotics integration and verification · 2026</div>
+    <h2>3-DOF Arm: ROS 2 Integration, Hardware-in-the-Loop and Automated Testing</h2>
+    <p class="lead">An extension of the arm's control stack, done separately from the capstone: a supervisory computer
+      running ROS 2 and Node-RED exchanges joint references and states with the ESP32-S3, which keeps local
+      real-time joint control.</p>
+    <div class="two">
+      <div>
+        <h3 style="margin-top:8px">Architecture</h3>
+<pre>Supervisory computer   ROS 2 · joint references · Node-RED
+        │  references ↓   ↑ joint states
+ESP32-S3              acquisition · cascaded control · communication
+        │  PWM ↓   ↑ encoders
+3-DOF manipulator     drivers · DC motors · incremental encoders</pre>
+        <h3>Embedded control</h3>
+<pre>θ[k] = 2π·N[k] / CPR      ω[k] = (θ[k] − θ[k−1]) / Ts
+ω_ref = Kpp·e_p + Kip·∫e_p dt
+u     = Kpv·e_v + Kiv·∫e_v dt</pre>
+        <p class="lead">Firmware structured into acquisition, control-loop and communication tasks.</p>
+      </div>
+      <div>
+        <h3 style="margin-top:8px">Hardware-in-the-loop</h3>
+<pre>Physical controller  ──commands──►  Virtual plant
+ESP32-S3 firmware    ◄──states────  dynamic model of the arm
+                                    M(q)q̈ + C(q,q̇)q̇ + G(q) = τ</pre>
+        <p>The embedded controller was validated in closed loop against a virtual model of the arm, so the firmware
+           could be evaluated without moving the mechanism.</p>
+        <h3>Automated, repeatable tests</h3>
+        <ul class="tight">
+          <li>Position and velocity tracking</li>
+          <li>Trajectories and repeatability</li>
+          <li>Communication and timing (periods, latency)</li>
+          <li>Metrics: RMSE, maximum error, settling time, overshoot</li>
+        </ul>
+        <div class="tags"><span class="tag">ROS 2</span><span class="tag">HIL</span><span class="tag">ESP32-S3</span><span class="tag">C/C++</span><span class="tag">MATLAB / Simscape</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="kicker">Experience</div>
+    <h2>Industry experience</h2>
+    <div class="cards">
+      <div class="card">
+        <h4>StratumX · Engineering Assistant</h4>
+        <div class="meta">Oct 2026 – Dec 2026 · Peru</div>
+        <p>P&amp;ID and instrumentation engineering (basic engineering, phase 1) for a 70 TPD gold processing plant in Arequipa.</p>
+        <ul class="tight">
+          <li>5 process P&amp;IDs (areas 200–500) in AutoCAD Plant 3D, tagged per ANSI/ISA-5.1.</li>
+          <li>Instrument list of 287 devices (160 with PLC signals) generated from the project database.</li>
+          <li>Audited 1,561 database objects; 12 controlled revisions; automated A3 sheet issuing.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Válvulas &amp; Controles Industriales SAC · Industrial Automation Intern</h4>
+        <div class="meta">Apr 2026 – Jul 2026 · Lima, Peru</div>
+        <ul class="tight">
+          <li>Siemens S7-1200 (TIA Portal) and Allen-Bradley (Studio 5000) programming in Ladder and Structured Text.</li>
+          <li>Wecon HMI screens and cloud SCADA supervision with V-NET.</li>
+          <li>VFD parameterization and PID loops with 4-20 mA / 0-10 V transmitters.</li>
+          <li>IT/OT integration with a SIMATIC IOT2050 gateway, Node-RED and MQTT; logic validated in Factory IO.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Intecx · Industrial Electronics Intern</h4>
+        <div class="meta">Jan 2026 – Mar 2026 · Lima, Peru</div>
+        <ul class="tight">
+          <li>Inspection, functional testing and diagnosis of industrial electronic boards.</li>
+          <li>SMD and through-hole assembly and rework; PCB routing in KiCad with Gerber output.</li>
+          <li>Microcontroller programming in C/C++; RS485, RS232, I2C and SPI links between embedded modules.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ OTHER PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="kicker">More projects</div>
+    <h2>Automation, control and robotics</h2>
+    <div class="cards">
+      <div class="card">
+        <h4>IIoT / SCADA Real-Time Monitoring System</h4>
+        <p>PLC data over Modbus TCP to a SIMATIC IOT2050 edge gateway (Node-RED) and an MQTT broker feeding cloud SCADA
+           (V-NET dashboards, historical logging, maintenance alarms).</p>
+        <div class="tags"><span class="tag">IOT2050</span><span class="tag">Node-RED</span><span class="tag">MQTT</span><span class="tag">Modbus TCP</span></div>
+      </div>
+      <div class="card">
+        <h4>Industrial Ethernet Network – PLC / VFD / HMI</h4>
+        <p>S7-1200 master with Siemens VFDs and Wecon HMIs over Modbus TCP, Modbus RTU (RS485) backup and PROFINET,
+           with cyclic PLC–HMI exchange below 10 ms.</p>
+        <div class="tags"><span class="tag">PROFINET</span><span class="tag">Modbus TCP/RTU</span><span class="tag">TIA Portal</span></div>
+      </div>
+      <div class="card">
+        <h4>Robust H∞ Control of a DC Motor · Nonlinear Control of Coupled Tanks</h4>
+        <p>State-space modeling, ZOH discretization, parametric uncertainty and mixed-sensitivity H∞ design with
+           robust stability and performance analysis (4-person team).</p>
+        <div class="tags"><span class="tag">MATLAB</span><span class="tag">H∞</span><span class="tag">Nonlinear control</span></div>
+      </div>
+      <div class="card">
+        <h4>2-DOF Prismatic Manipulator</h4>
+        <p>Fabrication and assembly, DC motor parameter identification, D-H kinematics and a dynamic model updated with
+           measured inertial parameters (3-person team).</p>
+        <div class="tags"><span class="tag">MATLAB</span><span class="tag">Inventor</span><span class="tag">System identification</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="kicker">Skills</div>
+    <h2>Toolbox</h2>
+    <dl class="skills">
+      <dt>Programming</dt><dd>C, C++, Python, MATLAB, Structured Text, Ladder, AutoLISP</dd>
+      <dt>Robotics &amp; control</dt><dd>ROS 2, Simscape Multibody, Simulink, cascaded / PID / H∞ control, D-H kinematics</dd>
+      <dt>Embedded</dt><dd>ESP32-S3, ESP-IDF / FreeRTOS, KiCad, EasyEDA, SMD and through-hole soldering</dd>
+      <dt>Automation</dt><dd>Siemens S7-1200 / TIA Portal, Allen-Bradley / Studio 5000, Wecon, LOGO!, WinCC Unified, Factory IO, VFDs</dd>
+      <dt>Industrial comms</dt><dd>Modbus TCP/RTU, PROFINET, OPC UA, MQTT, RS485, RS232, SPI, I2C</dd>
+      <dt>IIoT &amp; vision</dt><dd>Node-RED, SIMATIC IOT2050, V-NET, RF-DETR, OpenCV</dd>
+      <dt>CAD</dt><dd>SolidWorks, Autodesk Inventor, AutoCAD, AutoCAD Plant 3D, EPLAN (basic)</dd>
+      <dt>Languages</dt><dd>Spanish (native), English (advanced)</dd>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Tangerine sorting station: co-developed with Ricardo Martin Roman Marengo, advised by José Oliden (UNI).
+    Figures from the project's final report (Dec 2026). ·
+    <a href="https://orcid.org/0009-0004-8769-6860">ORCID 0009-0004-8769-6860</a>
+  </div>
+</footer>
+</body>
+</html>

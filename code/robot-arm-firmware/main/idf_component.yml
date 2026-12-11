@@ -1,0 +1,8 @@
+## Dependencias externas (las descarga el Component Manager al compilar).
+## En ESP-IDF 5.x el driver del W5500 viene dentro de ESP-IDF y esto no se usa.
+## Desde ESP-IDF 6.0 es un componente aparte:
+dependencies:
+  espressif/w5500:
+    version: ">=1.0.0"
+    rules:
+      - if: "idf_version >=6.0"
